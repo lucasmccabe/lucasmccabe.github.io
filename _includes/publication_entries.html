@@ -42,7 +42,7 @@
           <a href="{{ pub_href }}" target="_blank" rel="noopener">{{ pub.title }}</a>
           {%- else -%}{{ pub.title }}{%- endif -%}
         </div>
-        <div class="entry__authors">{% assign authors = pub.authors %}{% for alias in site.author.aliases %}{% assign bold = '<strong>' | append: alias | append: '</strong>' %}{% assign authors = authors | replace: alias, bold %}{% endfor %}{{ authors }}</div>
+        <div class="entry__authors">{% if pub.authors.first %}{% assign n = pub.authors.size %}{% if n == 1 %}{% assign authors = pub.authors.first %}{% elsif n == 2 %}{% assign authors = pub.authors | join: ' and ' %}{% else %}{% assign authors = '' %}{% for a in pub.authors %}{% if forloop.last %}{% assign authors = authors | append: 'and ' | append: a %}{% else %}{% assign authors = authors | append: a | append: ', ' %}{% endif %}{% endfor %}{% endif %}{% else %}{% assign authors = pub.authors %}{% endif %}{% for alias in site.author.aliases %}{% assign bold = '<strong>' | append: alias | append: '</strong>' %}{% assign authors = authors | replace: alias, bold %}{% endfor %}{{ authors }}</div>
         <div class="entry__venue">{{ pub.venue }}</div>
         <div class="entry__links">
           {% if pub.type == "preprint" %}

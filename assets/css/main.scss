@@ -24,7 +24,7 @@
   --color-poster-text:     #3f3c37;  /* fallback title text printed on a poster */
 
   /* Borders */
-  --color-border:          #d8d4cc;  /* card outlines, header/footer rules */
+  --color-border:          #d8d4cc;  /* card outlines, header rule */
   --color-border-subtle:   #f0eeeb;  /* list dividers inside a card/section */
 
   /* Accent (links, emphasis, active states) */
@@ -493,7 +493,7 @@ img { max-width: 100%; display: block; }
 .about-hero__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
+  gap: var(--sp-2) calc(var(--sp-4) + 4px);
   align-items: center;
 }
 
@@ -515,12 +515,6 @@ img { max-width: 100%; display: block; }
   height: 14px;
   fill: currentColor;
   flex-shrink: 0;
-}
-
-.hero-link--sep {
-  color: var(--color-border);
-  cursor: default;
-  font-size: var(--text-xs);
 }
 
 /* ============================================================
@@ -1147,7 +1141,6 @@ img { max-width: 100%; display: block; }
    ============================================================ */
 
 .site-footer {
-  border-top: var(--stroke-hairline) solid var(--color-border);
   padding: var(--sp-4) 0;
   width: 100%;   /* the auto side margins would otherwise shrink it to its content in the flex column */
   max-width: var(--content-max);
